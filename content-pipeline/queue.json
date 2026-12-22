@@ -258,5 +258,18 @@
     "blurb_ur": "کراچی کی ہوا سینے پر بھاری ہے۔ کپنگ پسلیوں اور کندھوں کے گرد کیا آرام دے سکتی ہے — اور وہ ایک چیز جو کبھی نہ چھوڑیں۔",
     "status": "published",
     "published_date": "2026-09-03"
+  },
+  {
+    "file": "book-hijama-karachi-whatsapp.html",
+    "target": "blog/book-hijama-karachi-whatsapp.html",
+    "slug": "book-hijama-karachi-whatsapp",
+    "title_en": "How to Book Hijama in Karachi on WhatsApp",
+    "title_ur": "کراچی میں واٹس ایپ پر حجامہ کا وقت کیسے لیں؟",
+    "tag_en": "Booking guide",
+    "tag_ur": "بکنگ کی رہنمائی",
+    "blurb_en": "Use these two sample messages to check times and fees for a Model Colony clinic appointment or a home visit in Karachi.",
+    "blurb_ur": "ماڈل کالونی کلینک یا کراچی میں گھر پر حجامہ کے وقت اور فیس کی تصدیق کے لیے دو نمونہ پیغامات۔",
+    "status": "published",
+    "published_date": "2026-12-22"
   }
 ]

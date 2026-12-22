@@ -54,7 +54,7 @@
   .article-meta b { color: var(--green-800); font-weight: 600; }
   .article-body { font-size: 1.08rem; }
   .article-body h2 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); margin-top: 1.9em; }
-  .article-body h3 { font-size: 1.15rem; margin-top: 1.6em; color: var(--green-800); }
+  .article-body .qa h2 { color: var(--green-800); }
   .article-body p { margin: 0 0 1.15rem; }
   .article-body ul, .article-body ol { color: var(--ink); padding-inline-start: 1.4em; margin: 0 0 1.2rem; }
   .article-body li { margin-bottom: .5em; }
@@ -68,7 +68,7 @@
   .toc a:hover { text-decoration: underline; }
   @media (max-width: 560px) { .toc ul { columns: 1; } }
   .qa { background: var(--white); border: 1px solid rgba(14,77,60,.12); border-inline-start: 4px solid var(--green-800); border-radius: var(--radius-sm); padding: 16px 20px; margin: 0 0 1rem; box-shadow: var(--shadow-sm); }
-  .qa h3 { margin-top: 0; font-size: 1.06rem; }
+  .qa h2 { margin-top: 0; font-size: 1.06rem; }
   .qa p { font-size: .98rem; margin-bottom: 0; }
   .caution { background: #fdeeee; border: 1px solid #f3cccc; border-inline-start: 4px solid #c0392b; border-radius: var(--radius-sm); padding: 18px 20px; margin: 0 0 1.4rem; color: #7a2a22; }
   .caution b { color: #a5281c; }
@@ -223,7 +223,7 @@
       </nav>
 
       <div class="qa">
-        <h3 id="work"><span data-lang="en">Does Reiki healing really work?</span><span data-lang="ur">کیا ریکی ہیلنگ واقعی کام کرتا ہے؟</span></h3>
+        <h2 id="work"><span data-lang="en">Does Reiki healing really work?</span><span data-lang="ur">کیا ریکی ہیلنگ واقعی کام کرتا ہے؟</span></h2>
         <p>
           <span data-lang="en">Reiki is a gentle, hands-on (or near-body) relaxation practice. Most people who come to us describe feeling noticeably calmer, lighter and less tense afterward - that's real and consistent with what a deeply relaxing session tends to do for anyone. What we won't do is claim it cures or treats a medical condition; the scientific evidence for that is limited, and we offer it honestly as a relaxation and wellbeing practice, never as a substitute for medical care.</span>
           <span data-lang="ur">ریکی ایک نرم، ہاتھوں سے (یا جسم کے قریب) آرام دینے والا طریقہ ہے۔ ہمارے پاس آنے والے زیادہ تر لوگ سیشن کے بعد واضح طور پر پرسکون، ہلکا اور کم تناؤ محسوس کرنے کی بات کرتے ہیں — یہ حقیقی ہے اور کسی بھی گہرے آرام دہ سیشن سے متوقع ہے۔ ہم یہ دعویٰ نہیں کریں گے کہ یہ کسی طبی مرض کا علاج کرتا ہے؛ اس کے لیے سائنسی شواہد محدود ہیں، اور ہم اسے دیانتداری سے ایک آرام و سکون کا طریقہ پیش کرتے ہیں، کبھی بھی طبی علاج کا متبادل نہیں۔</span>
@@ -231,7 +231,7 @@
       </div>
 
       <div class="qa">
-        <h3 id="religion"><span data-lang="en">Is Reiki against God, or against Islam?</span><span data-lang="ur">کیا ریکی خدا کے خلاف ہے، یا اسلام کے خلاف؟</span></h3>
+        <h2 id="religion"><span data-lang="en">Is Reiki against God, or against Islam?</span><span data-lang="ur">کیا ریکی خدا کے خلاف ہے، یا اسلام کے خلاف؟</span></h2>
         <p>
           <span data-lang="en">This is a genuinely important question and scholars differ on it. Reiki originates in Japan, and its traditional framing speaks of channelling a universal life-force energy - which some Islamic scholars view as incompatible with Islamic belief, while others focus only on the physical relaxation aspect as harmless if no outside spiritual framework is adopted. We are not qualified to issue a religious ruling, and we won't pretend otherwise. If this matters to you - and for many of our patients it genuinely does - please seek guidance from a scholar you trust before booking. We're always happy to explain exactly what a session involves so you can make an informed decision either way.</span>
           <span data-lang="ur">یہ ایک واقعی اہم سوال ہے اور علماء کی اس بارے میں مختلف آراء ہیں۔ ریکی جاپان سے شروع ہوا، اور اس کی روایتی وضاحت ایک آفاقی زندگی کی توانائی کو منتقل کرنے کی بات کرتی ہے — جسے کچھ اسلامی علماء اسلامی عقیدے سے متصادم سمجھتے ہیں، جبکہ دوسرے صرف جسمانی آرام کے پہلو کو بے ضرر سمجھتے ہیں اگر کوئی بیرونی روحانی فریم ورک اختیار نہ کیا جائے۔ ہم مذہبی فتویٰ دینے کے اہل نہیں، اور ہم اس کا دعویٰ نہیں کریں گے۔ اگر یہ آپ کے لیے اہم ہے — اور ہمارے بہت سے مریضوں کے لیے واقعی ہے — تو براہ کرم بکنگ سے پہلے کسی معتبر عالم سے رہنمائی لیں۔ ہم ہمیشہ یہ بتانے کے لیے تیار ہیں کہ سیشن میں کیا شامل ہے تاکہ آپ باخبر فیصلہ کر سکیں۔</span>
@@ -239,7 +239,7 @@
       </div>
 
       <div class="qa">
-        <h3 id="negatives"><span data-lang="en">What are the negatives or risks of Reiki?</span><span data-lang="ur">ریکی کے منفی پہلو یا خطرات کیا ہیں؟</span></h3>
+        <h2 id="negatives"><span data-lang="en">What are the negatives or risks of Reiki?</span><span data-lang="ur">ریکی کے منفی پہلو یا خطرات کیا ہیں؟</span></h2>
         <p>
           <span data-lang="en">Physically, Reiki is very low-risk - it's light-touch or near-touch, over clothing, with no cups, needles or manipulation involved. The genuine risk is using it in place of real medical care for an actual illness, so please never delay seeing a doctor because of a Reiki session. A small number of people feel emotionally sensitive or tired for a short while afterward, which normally settles with rest.</span>
           <span data-lang="ur">جسمانی طور پر، ریکی بہت کم خطرہ رکھتا ہے — یہ ہلکا لمس یا جسم کے قریب، کپڑوں کے اوپر سے ہوتا ہے، بغیر کسی کپ، سوئی یا ہیرا پھیری کے۔ اصل خطرہ یہ ہے کہ اسے کسی حقیقی مرض کے لیے اصل طبی علاج کی جگہ استعمال کیا جائے، اس لیے براہ کرم ریکی سیشن کی وجہ سے کبھی ڈاکٹر کو دکھانے میں تاخیر نہ کریں۔ کچھ لوگ سیشن کے بعد مختصر وقت کے لیے جذباتی طور پر حساس یا تھکاوٹ محسوس کرتے ہیں، جو عام طور پر آرام سے ٹھیک ہو جاتا ہے۔</span>
@@ -247,7 +247,7 @@
       </div>
 
       <div class="qa">
-        <h3 id="avoid"><span data-lang="en">What should I avoid after a session?</span><span data-lang="ur">سیشن کے بعد کیا پرہیز کرنا چاہیے؟</span></h3>
+        <h2 id="avoid"><span data-lang="en">What should I avoid after a session?</span><span data-lang="ur">سیشن کے بعد کیا پرہیز کرنا چاہیے؟</span></h2>
         <p>
           <span data-lang="en">Drink plenty of water, avoid a heavy meal or alcohol right afterward, and give yourself some quiet time rather than rushing into something stressful. It's best to avoid strenuous exercise for the rest of that day - treat yourself gently.</span>
           <span data-lang="ur">کافی پانی پیئیں، فوری طور پر بھاری کھانے یا الکوحل سے پرہیز کریں، اور جلد بازی سے کسی تناؤ والے کام میں جانے کی بجائے کچھ پرسکون وقت گزاریں۔ اس دن کے باقی حصے میں سخت ورزش سے گریز کرنا بہتر ہے — اپنے آپ سے نرمی برتیں۔</span>
@@ -255,7 +255,7 @@
       </div>
 
       <div class="qa">
-        <h3 id="sessions"><span data-lang="en">How many Reiki sessions are needed?</span><span data-lang="ur">کتنے ریکی سیشنز درکار ہوتے ہیں؟</span></h3>
+        <h2 id="sessions"><span data-lang="en">How many Reiki sessions are needed?</span><span data-lang="ur">کتنے ریکی سیشنز درکار ہوتے ہیں؟</span></h2>
         <p>
           <span data-lang="en">There's no fixed number - it depends on why you're coming and how you personally respond. Some people feel what they needed after a single session; others prefer a short series a few weeks apart for ongoing stress. We never push a package - come for one session first and decide from there.</span>
           <span data-lang="ur">کوئی مقررہ تعداد نہیں ہے — یہ اس بات پر منحصر ہے کہ آپ کیوں آ رہے ہیں اور آپ ذاتی طور پر کیسا ردعمل دیتے ہیں۔ کچھ لوگ ایک ہی سیشن کے بعد اپنی ضرورت پوری محسوس کرتے ہیں؛ دوسرے مسلسل تناؤ کے لیے چند ہفتوں کے فرق سے ایک مختصر سلسلہ پسند کرتے ہیں۔ ہم کبھی پیکج پر زور نہیں دیتے — پہلے ایک سیشن کے لیے آئیں اور وہاں سے فیصلہ کریں۔</span>
@@ -263,7 +263,7 @@
       </div>
 
       <div class="qa">
-        <h3 id="doctors"><span data-lang="en">What do doctors think of Reiki?</span><span data-lang="ur">ڈاکٹر ریکی کے بارے میں کیا سوچتے ہیں؟</span></h3>
+        <h2 id="doctors"><span data-lang="en">What do doctors think of Reiki?</span><span data-lang="ur">ڈاکٹر ریکی کے بارے میں کیا سوچتے ہیں؟</span></h2>
         <p>
           <span data-lang="en">Most doctors view Reiki, at best, as a complementary relaxation practice with limited scientific evidence for treating specific medical conditions - not a substitute for diagnosis or medical treatment. We agree completely, which is why we always tell patients to keep seeing their own doctor for any real health condition, and to think of Reiki purely as calm, restful time for the mind and body.</span>
           <span data-lang="ur">زیادہ تر ڈاکٹر ریکی کو، بہترین صورت میں، ایک معاون آرام کا طریقہ سمجھتے ہیں جس کے لیے مخصوص طبی امراض کے علاج کے سائنسی شواہد محدود ہیں — تشخیص یا طبی علاج کا متبادل نہیں۔ ہم مکمل طور پر متفق ہیں، اسی لیے ہم ہمیشہ مریضوں کو کسی بھی حقیقی صحت کی حالت کے لیے اپنے ڈاکٹر سے رجوع جاری رکھنے کا کہتے ہیں، اور ریکی کو صرف ذہن اور جسم کے لیے پرسکون، آرام دہ وقت سمجھنے کا مشورہ دیتے ہیں۔</span>

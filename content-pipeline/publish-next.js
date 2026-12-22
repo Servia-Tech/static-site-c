@@ -72,7 +72,10 @@ function addToBlogIndex(item) {
   if (!gridRe.test(html)) throw new Error('blog index: post-grid anchor not found');
   html = html.replace(gridRe, `$1${card}`);
 
-  const ld = `    {"@type":"BlogPosting","headline":"${item.title_en.replace(/"/g, '\\"')}","url":"${SITE}/${item.target}","author":{"@type":"Person","name":"Dr. Misbah Shaheen Cheena"},"datePublished":"${today}"},\n`;
+  const ld = '    ' + JSON.stringify({
+    '@type': 'BlogPosting', headline: item.title_en, url: SITE + '/' + item.target,
+    author: {'@type':'Organization', name:'Karachi Hijama'}, datePublished: today
+  }).replace(/</g, '\\u003c') + ',\n';
   const ldRe = /( {2}"blogPost":\[\r?\n)/;
   if (!ldRe.test(html)) throw new Error('blog index: blogPost anchor not found');
   html = html.replace(ldRe, `$1${ld}`);
@@ -91,15 +94,16 @@ function markTopicPublished(slug, url) {
 }
 
 (async () => {
-  if (!fs.existsSync(QUEUE_JSON)) { console.log('No queue.json — nothing to publish.'); process.exit(0); }
+  if (!fs.existsSync(QUEUE_JSON)) throw new Error('Missing queue.json');
   const queue = readJson(QUEUE_JSON);
   const item = queue.find(q => q.status === 'pending');
-  if (!item) { console.log('QUEUE EMPTY — no pending articles. Refill content-pipeline/queue/.'); process.exit(0); }
+  if (!item) { console.log('::warning::Queue empty. No article published.'); return; }
 
   const src = path.join(QUEUE_DIR, item.file);
   if (!fs.existsSync(src)) { console.error(`Queued file missing: ${item.file} — marking error and skipping.`); item.status = 'error'; writeJson(QUEUE_JSON, queue); process.exit(1); }
 
   const dest = path.join(ROOT, item.target);
+  if (fs.existsSync(dest)) throw new Error('Refusing to overwrite: ' + item.target);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(src, dest);
   fs.unlinkSync(src);
@@ -120,7 +124,7 @@ function markTopicPublished(slug, url) {
   const remaining = queue.filter(q => q.status === 'pending').length;
   console.log(`DONE: ${liveUrl}`);
   console.log(`Queue remaining: ${remaining}`);
-  if (remaining <= 3) console.log('WARNING: queue nearly empty — refill soon.');
+  if (remaining <= 3) console.log('::warning::Queue low: ' + remaining + ' articles left.');
 
   // surfaced to the workflow so it can put it in the commit message / job summary
   if (process.env.GITHUB_OUTPUT) {

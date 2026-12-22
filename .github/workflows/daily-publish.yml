@@ -32,6 +32,8 @@ jobs:
 
       - name: Commit and push
         if: steps.pub.outputs.published_url != ''
+        env:
+          POST_TITLE: ${{ steps.pub.outputs.published_title }}
         run: |
           git config user.name  "karachihijama-bot"
           git config user.email "bot@karachihijama.com"
@@ -39,7 +41,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "Nothing to commit."
           else
-            git commit -m "Publish: ${{ steps.pub.outputs.published_title }} (auto)"
+            git commit -m "Publish: $POST_TITLE (auto)"
             git push
           fi
 
@@ -57,14 +59,17 @@ jobs:
               exit 0
             fi
           done
-          echo "::warning::$URL did not return 200 within the wait window. It is committed and will usually appear shortly."
+          echo "::error::$URL did not return 200 within the wait window."
+          exit 1
 
       - name: Summary
         if: always()
         run: |
           {
             echo "### Daily publish"
-            if [ -n "${{ steps.pub.outputs.published_url }}" ]; then
+            if [ "${{ job.status }}" != "success" ]; then
+              echo "Publish or verification failed. Check the logs before retrying."
+            elif [ -n "${{ steps.pub.outputs.published_url }}" ]; then
               echo "Published: [${{ steps.pub.outputs.published_title }}](${{ steps.pub.outputs.published_url }})"
               echo ""
               echo "Articles left in queue: **${{ steps.pub.outputs.remaining }}**"
